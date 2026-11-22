@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Connecting to DesireMorvane…</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;color:#222}</style>
+</head>
+<body>
+<p id="msg">Returning to the DesireMorvane portal on this computer…</p>
+<script>
+// OAuth bridge: TikTok only redirects to public https URLs, while the portal runs on this
+// computer. Forward the authorization response to the local portal callback and nowhere else.
+// No analytics, no storage, no third-party requests; the target is fixed (no open redirect).
+(function () {
+  var target = "http://127.0.0.1:8000/api/portal/channels/tiktok/callback";
+  var q = window.location.search;
+  if (/[?&](code|error)=/.test(q)) {
+    window.location.replace(target + q);
+  } else {
+    document.getElementById("msg").textContent =
+      "This page only completes a TikTok sign-in started from the DesireMorvane portal.";
+  }
+})();
+</script>
+</body>
+</html>
